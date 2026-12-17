@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TavioTV</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    background: #16172b; color: #fff;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    text-align: center; padding: 24px; box-sizing: border-box;
+  }
+  main { max-width: 30rem; }
+  .brand { color: #9a9bb5; letter-spacing: .05em; margin: 0 0 1.5rem; }
+  h1 { font-size: 1.9rem; margin: 0 0 .75rem; text-wrap: balance; }
+  p { font-size: 1.1rem; line-height: 1.6; color: #c9cae0; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">TavioTV</p>
+  <h1 id="title">החשבון אושר</h1>
+  <p id="text">אפשר לסגור את הדף הזה, לחזור לטלוויזיה ולהתחבר עם המייל והסיסמה.</p>
+</main>
+<script>
+  // הקישור מהמייל מוסיף פרטים אחרי ה-# בכתובת. קוראים רק אם יש שגיאה, ומנקים את הכתובת.
+  var failed = /(^|[#&?])error(_code)?=/.test(location.hash + location.search);
+  if (failed) {
+    document.getElementById('title').textContent = 'הקישור כבר לא בתוקף';
+    document.getElementById('text').textContent =
+      'ייתכן שהחשבון כבר אושר. נסו להתחבר בטלוויזיה; אם זה לא עובד, הירשמו שוב כדי לקבל מייל חדש.';
+  }
+  if (history.replaceState) history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
